@@ -281,6 +281,28 @@ Shunchaki savolingizni yozing va yuboring. Men Google Gemini 2.5 Flash AI yordam
         except Exception as e:
             print(f"❌ Asosiy tsikl xatosi: {e}")
             time.sleep(5)
+            import os
+import threading
+from flask import Flask
+
+# Flask server yaratamiz
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "🤖 AI Bot ishlayapti — Render uchun port ochiq!"
+
+def run_flask():
+    # Render server tomonidan berilgan portni olamiz
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
+
+if __name__ == '__main__':
+    # Flask serverni alohida threadda ishga tushuramiz
+    threading.Thread(target=run_flask).start()
+
+    # Asosiy bot funksiyasini chaqiramiz
+    main()
 
 if __name__ == '__main__':
     main()
